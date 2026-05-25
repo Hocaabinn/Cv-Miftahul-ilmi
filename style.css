@@ -642,6 +642,25 @@ textarea {
     box-shadow: 0 15px 35px rgba(0,0,0,0.12);
 }
 
+/* animate-zoom: subtle entrance zoom for about collage images */
+.animate-zoom {
+    animation: zoomIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-zoom:nth-child(2) { animation-delay: 0.15s; }
+.animate-zoom:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
 .collage-img.tall {
     height: 420px;
 }
@@ -1709,4 +1728,75 @@ img.lazy-img.loaded {
 /* ================= NAVBAR SHRINK TRANSITION ================= */
 .header {
     transition: background-color 0.4s, box-shadow 0.4s;
+}
+
+/* ================= SCROLLBAR STYLING ================= */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--body-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color-alt);
+}
+
+/* ================= FOCUS VISIBLE ACCESSIBILITY ================= */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* ================= EXTRA SMALL MOBILE (max 480px) ================= */
+@media screen and (max-width: 480px) {
+    .hero-main-title {
+        font-size: 2rem;
+    }
+
+    .about-title {
+        font-size: 2rem;
+    }
+
+    .about-collage {
+        grid-template-columns: 1fr;
+    }
+
+    .collage-right {
+        display: none;
+    }
+
+    .about-stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+    }
+
+    .stats-card {
+        padding: 1rem 0.5rem;
+    }
+
+    .stats-number {
+        font-size: 1.25rem;
+    }
+
+    .skills-stats-banner {
+        padding: 1.5rem 1rem;
+    }
+
+    .contact-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-container.grid {
+        grid-template-columns: 1fr;
+    }
 }
